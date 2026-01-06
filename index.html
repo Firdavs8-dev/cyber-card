@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhmedov | Ultimate Cyber Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon-red: #ff0000; --neon-blue: #00f2fe; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; height: 100vh; overflow: hidden; font-family: 'JetBrains Mono', monospace; }
+
+        /* --- MATRIX BACKGROUND --- */
+        #matrix { position: fixed; top: 0; left: 0; z-index: 1; opacity: 0.3; }
+
+        /* --- LIQUID FLOW BACKGROUND --- */
+        .bg-flow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; background: radial-gradient(circle at 50% 50%, #0c0000, #000);
+        }
+        .flow-circle {
+            position: absolute; width: 500px; height: 500px;
+            background: var(--neon-red); filter: blur(120px);
+            border-radius: 50%; opacity: 0.4;
+            animation: move 10s infinite alternate linear;
+        }
+        @keyframes move {
+            0% { transform: translate(-20%, -20%); }
+            100% { transform: translate(120%, 120%); }
+        }
+
+        /* --- INTRO SCREEN --- */
+        #intro {
+            position: fixed; width: 100%; height: 100%; background: #000;
+            z-index: 100; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: 0.8s;
+        }
+        .coder-logo { font-size: 80px; color: var(--neon-red); margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--neon-red)); }
+        .line { font-size: 20px; color: #fff; width: 0; overflow: hidden; white-space: nowrap; border-right: 2px solid var(--neon-red); animation: type 0.8s steps(20) forwards; margin: 5px 0; }
+        @keyframes type { from { width: 0; } to { width: 100%; border-color: transparent; } }
+
+        /* --- MAIN CONTENT (LIQUID GLASS) --- */
+        #main-site {
+            position: relative; z-index: 10; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; transform: scale(0.9); transition: 1s;
+        }
+        .glass-card {
+            width: 350px; padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px) saturate(150%);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px; text-align: center; color: #fff;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.2);
+        }
+        .profile-img { font-size: 60px; color: var(--neon-red); margin-bottom: 15px; }
+        .btn {
+            display: block; padding: 15px; margin: 15px 0;
+            background: rgba(255, 0, 0, 0.1); border: 1px solid var(--neon-red);
+            color: #fff; text-decoration: none; border-radius: 12px;
+            transition: 0.3s; font-weight: bold;
+        }
+        .btn:hover { background: var(--neon-red); box-shadow: 0 0 20px var(--neon-red); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+    <div class="bg-flow"><div class="flow-circle"></div></div>
+
+    <div id="intro">
+        <div class="coder-logo"><i class="fas fa-laptop-code"></i></div>
+        <div class="line" style="animation-delay: 0.1s;">Xush kelibsiz!</div>
+        <div class="line" style="animation-delay: 0.4s;">Добро пожаловать!</div>
+        <div class="line" style="animation-delay: 0.7s;">Welcome!</div>
+    </div>
+
+    <div id="main-site">
+        <div class="glass-card">
+            <div class="profile-img"><i class="fas fa-user-secret"></i></div>
+            <h1 style="letter-spacing: 3px;">AKHMEDOV FIRDAVS</h1>
+            <p style="color: var(--neon-red); font-size: 12px; margin: 10px 0;">[ SYSTEM OPERATOR ]</p>
+            
+            <a href="https://instagram.com/akhmdvvv.8" class="btn"><i class="fab fa-instagram"></i> INSTAGRAM</a>
+            <a href="tel:+992001381212" class="btn"><i class="fas fa-shield-alt"></i> SECURE CALL</a>
+            
+            <p style="font-size: 9px; opacity: 0.4; margin-top: 20px;">© 2026 ENCRYPTED CONNECTION</p>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()*&^";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff0000"; // Qizil hacker harflari
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        // Intro transition
+        setTimeout(() => {
+            document.getElementById('intro').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro').style.display = 'none';
+                document.getElementById('main-site').style.opacity = '1';
+                document.getElementById('main-site').style.transform = 'scale(1)';
+            }, 800);
+        }, 2500);
+    </script>
+</body>
+</html>
